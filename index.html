@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090e1b">
+  <title>Atmos — Weather & Air Quality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#">✳ atmos<span>.</span></a>
+    <p class="side-label">WORKSPACE</p>
+    <a class="nav active" href="#overview">◫ Overview</a>
+    <a class="nav" href="#weather">☼ Weather</a>
+    <a class="nav" href="#air">◉ Air Quality</a>
+    <div class="side-bottom">
+      <span class="online-dot"></span>
+      <div><b>Live data</b><small>Open-Meteo APIs</small></div>
+    </div>
+  </aside>
+
+  <main id="overview">
+    <header class="topbar">
+      <div>
+        <small class="eyebrow">YOUR ENVIRONMENT, AT A GLANCE</small>
+        <h1>Weather dashboard</h1>
+      </div>
+      <div class="actions">
+        <select id="citySelect" aria-label="Choose city">
+          <option value="cdo">Cagayan de Oro</option>
+          <option value="davao">Davao City</option>
+          <option value="manila">Manila</option>
+          <option value="cebu">Cebu City</option>
+          <option value="baguio">Baguio City</option>
+        </select>
+        <button id="refreshBtn" title="Refresh">↻</button>
+      </div>
+    </header>
+
+    <div id="loading">Fetching latest forecast...</div>
+    <div id="error" class="hidden" role="alert"></div>
+
+    <section class="hero-grid">
+      <article class="panel">
+        <div class="panel-heading">
+          <span class="eyebrow">CURRENT CONDITIONS</span>
+          <span class="live">● LIVE</span>
+        </div>
+        <div class="weather-main">
+          <div>
+            <div id="weatherIcon" class="weather-icon">☀️</div>
+            <div id="temperature" class="temperature">--°</div>
+            <p id="condition">Loading...</p>
+          </div>
+          <div class="weather-details">
+            <div><small>Feels like</small><b id="feelsLike">--°C</b></div>
+            <div><small>Humidity</small><b id="humidity">--%</b></div>
+            <div><small>Wind speed</small><b id="wind">-- km/h</b></div>
+          </div>
+        </div>
+        <div class="location">
+          ⌖ <b id="cityName">Cagayan de Oro</b>
+          <span id="localTime"></span>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <span class="eyebrow">AIR QUALITY INDEX</span>
+          <span>◉</span>
+        </div>
+        <div class="aqi-row">
+          <strong id="aqiValue" class="aqi-number">--</strong>
+          <div>
+            <b id="aqiLabel">Loading</b>
+            <small>US AQI · Current estimate</small>
+          </div>
+        </div>
+        <div class="aqi-meter"><div id="aqiMeter"></div></div>
+        <div class="air-stats">
+          <div><small>PM2.5</small><b id="pm25">-- µg/m³</b></div>
+          <div><small>PM10</small><b id="pm10">-- µg/m³</b></div>
+        </div>
+        <p class="disclaimer">Air quality values are model estimates, not local sensor readings.</p>
+      </article>
+    </section>
+
+    <section id="weather" class="section">
+      <div class="section-heading">
+        <div><small class="eyebrow">WEATHER ANALYTICS</small><h2>Understand the forecast</h2></div>
+        <small id="updated"></small>
+      </div>
+      <div class="chart-grid">
+        <article class="panel chart-panel">
+          <h3>Temperature trend</h3>
+          <p>Hourly temperature · next 24 hours</p>
+          <div class="chart-wrap"><canvas id="temperatureChart"></canvas></div>
+        </article>
+        <article class="panel chart-panel">
+          <h3>Rainfall forecast</h3>
+          <p>Daily precipitation · next 7 days</p>
+          <div class="chart-wrap"><canvas id="rainChart"></canvas></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="air" class="section">
+      <div class="section-heading">
+        <div><small class="eyebrow">AIR QUALITY ANALYTICS</small><h2>Breathe with awareness</h2></div>
+      </div>
+      <article class="panel chart-panel">
+        <h3>Air quality throughout the day</h3>
+        <p>US AQI and PM2.5 · next 24 hours</p>
+        <div class="chart-wrap"><canvas id="airChart"></canvas></div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div><small class="eyebrow">UPCOMING DAYS</small><h2>7-day outlook</h2></div>
+      </div>
+      <div id="forecastGrid" class="forecast-grid">
+        <p>Forecast will appear after data loads.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>✳ atmos. — Weather & Air Quality Dashboard</span>
+      <span>Data: <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></span>
+    </footer>
+  </main>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
