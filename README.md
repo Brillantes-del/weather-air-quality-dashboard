@@ -91,3 +91,8 @@ and particulate matter measurements.
 
 Weather and air quality data: Open-Meteo
 Charts: Chart.js
+
+##live link 
+
+https://weather-air-quality-dashboard.netlify.app/
+
