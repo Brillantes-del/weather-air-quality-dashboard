@@ -24,5 +24,11 @@ export const CITIES = {
     name: "Baguio City",
     latitude: 16.4023,
     longitude: 120.5960
+  },
+  ipil: {
+    name: "Ipil",
+    latitude: 7.8450,
+    longitude: 123.4600
   }
+
 };
